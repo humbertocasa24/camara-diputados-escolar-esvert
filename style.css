@@ -1,0 +1,223 @@
+/* =====================================================================
+   Cámara de Diputados Escolar · estilos
+   ===================================================================== */
+:root {
+  --navy: #123b5b;
+  --deep: #092b46;
+  --teal: #16b99c;
+  --ink: #183247;
+  --muted: #637587;
+  --soft: #f0f6f7;
+  --line: #e1eaee;
+  --danger: #a7192e;
+  --ok: #0c7a63;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+[hidden], .hidden { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: Montserrat, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+h1, h2, h3, h4 { margin: 0; }
+em { font-style: normal; color: var(--teal); }
+
+/* ---------- Encabezado ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 5%;
+  box-shadow: 0 3px 18px #102f4610;
+}
+.brand img { width: 240px; max-width: 55vw; max-height: 65px; object-fit: contain; display: block; }
+.userbar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.chip {
+  font-size: 12px; font-weight: 800; color: var(--navy);
+  background: var(--soft); border-radius: 999px; padding: 8px 12px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  border: 0; border-radius: 7px; padding: 12px 17px;
+  background: var(--teal); color: #063b3a;
+  font: inherit; font-weight: 900; cursor: pointer;
+}
+.btn:disabled { opacity: .55; cursor: wait; }
+.btn.white { display: inline-block; background: #fff; color: var(--navy); text-decoration: none; margin-top: 14px; }
+.btn.ghost { background: #fff; color: var(--navy); border: 1px solid #cad9df; }
+.btn.small { padding: 8px 12px; font-size: 12px; }
+.mini {
+  border: 0; border-radius: 6px; padding: 7px 10px;
+  background: var(--soft); color: var(--navy);
+  font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.mini.danger { background: #fce8e8; color: var(--danger); }
+.mini:disabled { opacity: .55; }
+.rowbtns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- Portada ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 78vh;
+  display: flex; align-items: center;
+  background: linear-gradient(120deg, var(--deep), var(--navy));
+  color: #fff;
+}
+.heroImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.heroShade { position: absolute; inset: 0; background: linear-gradient(90deg, #092b46ee 0%, #092b46aa 55%, #092b4655 100%); }
+.heroText { position: relative; padding: 70px 8%; max-width: 760px; }
+.hero small, .kicker { letter-spacing: 2px; font-size: 11px; font-weight: 900; color: #19c6a5; }
+.hero h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.08; margin: 18px 0; }
+.hero p { line-height: 1.8; color: #d8e6ec; max-width: 560px; }
+
+/* ---------- Secciones ---------- */
+.section { padding: 55px 8%; }
+.section h2 { font-size: clamp(28px, 4vw, 42px); margin: 12px 0 24px; }
+.sub { margin: 30px 0 12px; font-size: 18px; color: var(--navy); }
+.muted { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.access { background: #fbfdfe; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tiles.two { grid-template-columns: repeat(2, 1fr); }
+.tiles article {
+  border: 1px solid var(--line); border-radius: 12px; padding: 23px;
+  background: #fff; box-shadow: 0 8px 24px #123b5b0b;
+}
+.tiles h3 { margin-bottom: 7px; }
+.tiles p { font-size: 13px; line-height: 1.7; color: var(--muted); }
+
+/* ---------- Formularios ---------- */
+.panel {
+  margin: 22px 0; padding: 24px;
+  border: 1px solid #dce8ed; border-radius: 12px; background: #fff;
+}
+.panel h3 { margin-bottom: 12px; }
+.formgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 15px 0; }
+.stack { display: grid; gap: 12px; margin: 12px 0 16px; }
+.panel label { font-size: 12px; font-weight: 800; display: grid; gap: 7px; }
+.panel label.check { display: flex; align-items: center; gap: 10px; align-self: end; padding-bottom: 12px; }
+.panel input:not([type="checkbox"]), .panel select, .panel textarea {
+  width: 100%; padding: 11px; border: 1px solid #cad9df; border-radius: 7px;
+  font: inherit; font-weight: 500; background: #fff;
+}
+.msg { min-height: 20px; font-size: 13px; font-weight: 700; color: var(--danger); margin: 12px 0 0; }
+.notice { font-size: 12px; color: #8a5b00; background: #fff5dc; padding: 12px; border-radius: 7px; line-height: 1.6; }
+.notice.ok { color: var(--ok); background: #e3f6f1; }
+
+/* ---------- Pestañas ---------- */
+.tabs {
+  position: sticky; top: 85px; z-index: 9;
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 10px 5%; background: #fbfdfe; border-bottom: 1px solid var(--line);
+}
+.tab {
+  flex: 0 0 auto; border: 1px solid #cad9df; background: #fff; color: var(--navy);
+  border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ---------- Credencial ---------- */
+.credential {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  max-width: 640px; padding: 24px; border-radius: 16px; color: #fff;
+  background: linear-gradient(120deg, var(--deep), var(--navy));
+  box-shadow: 0 12px 30px #123b5b33;
+}
+.credential img { width: 120px; max-height: 80px; object-fit: contain; background: #fff; border-radius: 10px; padding: 8px; }
+.credential small { font-size: 10px; letter-spacing: 2px; font-weight: 900; color: #19c6a5; }
+.credential h3 { font-size: 22px; margin: 6px 0 12px; }
+.credential dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
+.credential dt { color: #9fc3d4; font-weight: 700; }
+.credential dd { margin: 0; font-weight: 800; }
+
+/* ---------- Tarjetas de iniciativas ---------- */
+.card {
+  border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 0 0 14px;
+  background: #fff; box-shadow: 0 8px 24px #123b5b0b;
+}
+.card h4 { font-size: 16px; margin-bottom: 4px; }
+.card .meta { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.card .desc { font-size: 14px; line-height: 1.7; margin: 0 0 12px; white-space: pre-wrap; }
+.badge {
+  display: inline-block; border-radius: 999px; padding: 4px 10px;
+  font-size: 11px; font-weight: 900; background: var(--soft); color: var(--navy);
+}
+.badge.aprobada { background: #e3f6f1; color: var(--ok); }
+.badge.rechazada { background: #fce8e8; color: var(--danger); }
+.badge.empate { background: #fff5dc; color: #8a5b00; }
+.badge.votando { background: #e6efff; color: #1d4fa8; }
+.counts { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.counts span { font-size: 12px; font-weight: 800; background: var(--soft); border-radius: 7px; padding: 6px 10px; }
+
+.votebtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.btn.vote { padding: 14px 8px; }
+.btn.vote.favor { background: #16b99c; }
+.btn.vote.contra { background: #f4b4bd; color: #6b0d1b; }
+.btn.vote.abstencion { background: #e4eaee; color: var(--navy); }
+
+details { margin-top: 10px; font-size: 13px; }
+details summary { cursor: pointer; font-weight: 800; color: var(--navy); }
+.nominal { list-style: none; padding: 0; margin: 10px 0 0; }
+.nominal li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #e5edf0; }
+
+/* ---------- Listas de registros ---------- */
+.record {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap;
+  padding: 10px 0; border-bottom: 1px solid #e5edf0; font-size: 13px;
+}
+.record.off { opacity: .55; }
+.attrow {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid #e5edf0; font-size: 13px; cursor: pointer;
+}
+.attrow input { width: 20px; height: 20px; flex: 0 0 auto; }
+.attrow small { color: var(--muted); display: block; font-size: 11px; }
+
+/* ---------- Aviso emergente ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  z-index: 50; max-width: 92vw; padding: 13px 18px; border-radius: 10px;
+  font-size: 14px; font-weight: 700; color: #fff; background: var(--navy);
+  box-shadow: 0 10px 30px #0006;
+}
+.toast.error { background: var(--danger); }
+
+/* ---------- Pie ---------- */
+footer {
+  background: #071f32; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 20px; padding: 30px;
+}
+footer img { width: 130px; max-height: 55px; object-fit: contain; }
+
+/* ---------- Acta imprimible ---------- */
+#actaPrint { display: none; }
+
+@media print {
+  body > *:not(#actaPrint) { display: none !important; }
+  #actaPrint { display: block; padding: 10mm; color: #000; font-size: 12px; }
+  #actaPrint h1 { font-size: 22px; margin-bottom: 4px; }
+  #actaPrint h2 { font-size: 15px; margin: 18px 0 6px; }
+  #actaPrint table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  #actaPrint th, #actaPrint td { border: 1px solid #999; padding: 4px 6px; text-align: left; }
+  #actaPrint .sign { display: flex; gap: 40px; margin-top: 60px; }
+  #actaPrint .sign div { flex: 1; border-top: 1px solid #000; padding-top: 6px; text-align: center; }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 800px) {
+  .hero { min-height: 70vh; }
+  .heroText { padding: 50px 7%; }
+  .tiles, .tiles.two { grid-template-columns: 1fr; }
+  .formgrid { grid-template-columns: 1fr; }
+  .section { padding: 40px 6%; }
+  .tabs { top: 76px; }
+  .votebtns { grid-template-columns: 1fr; }
+  .credential { padding: 18px; }
+}

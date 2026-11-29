@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b5b">
+<title>Cámara de Diputados | I Legislatura Estudiantil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="#inicio" class="brand"><img src="logo-camara.png" alt="Logotipo de la Cámara de Diputados"></a>
+  <div id="userBar" class="userbar" hidden>
+    <span id="userChip" class="chip"></span>
+    <button id="logoutBtn" class="btn small ghost" type="button">Salir</button>
+  </div>
+</header>
+
+<!-- =====================================================================
+     VISTA PÚBLICA: portada + accesos
+     ===================================================================== -->
+<div id="publicView">
+
+  <section class="hero" id="inicio">
+    <!-- ==============================================================
+         IMAGEN DE PORTADA
+         Sube tu foto del colegio al repositorio con el nombre
+         "portada.jpg" (misma carpeta que este archivo), o cambia el
+         nombre aquí en src="...". Si el archivo no existe, se ve el
+         fondo azul.
+         ============================================================== -->
+    <img class="heroImg" src="portada.jpg" alt="Portada del colegio" onerror="this.style.display='none'">
+    <div class="heroShade"></div>
+    <div class="heroText">
+      <small>I LEGISLATURA ESTUDIANTIL</small>
+      <h1>La voz de todos.<br><em>El futuro de México.</em></h1>
+      <p>Un espacio para proponer, dialogar y participar en decisiones colectivas.</p>
+      <a class="btn white" href="#acceso">Ingresar</a>
+    </div>
+  </section>
+
+  <section class="section access" id="acceso">
+    <small class="kicker">ACCESOS</small>
+    <h2>Selecciona tu <em>acceso</em></h2>
+
+    <div class="tiles two">
+      <article>
+        <h3>Diputado</h3>
+        <p>Acceso personal con tu número de diputado y tu PIN.</p>
+        <button class="btn" type="button" data-login="diputado">Entrar como diputado</button>
+      </article>
+      <article>
+        <h3>Administrador general</h3>
+        <p>Acceso exclusivo con PIN de administración.</p>
+        <button class="btn" type="button" data-login="admin">Entrar como administrador</button>
+      </article>
+    </div>
+
+    <form id="loginForm" class="panel" autocomplete="off" hidden>
+      <h3 id="loginTitle">Acceso</h3>
+      <div class="formgrid">
+        <label>Número de diputado
+          <input id="loginNumber" placeholder="D-001" autocapitalize="characters" autocomplete="off" required>
+        </label>
+        <label><span id="loginPinLabel">PIN</span>
+          <input id="loginPin" type="password" autocomplete="off" required>
+        </label>
+      </div>
+      <button class="btn" type="submit">Ingresar</button>
+      <p id="loginMessage" class="msg" role="alert"></p>
+    </form>
+  </section>
+
+</div>
+
+<!-- =====================================================================
+     VISTA DE LA APLICACIÓN (después de ingresar)
+     ===================================================================== -->
+<main id="appView" hidden>
+
+  <nav class="tabs" id="tabs" aria-label="Secciones">
+    <button class="tab" type="button" data-tab="inicio">Inicio</button>
+    <button class="tab" type="button" data-tab="iniciativas">Iniciativas</button>
+    <button class="tab" type="button" data-tab="historial">Historial</button>
+    <button class="tab" type="button" data-tab="sesion" id="tabSesion" hidden>Sesión</button>
+    <button class="tab" type="button" data-tab="admin" id="tabAdmin" hidden>Administración</button>
+  </nav>
+
+  <!-- INICIO -->
+  <section class="section tabpanel" id="tab-inicio">
+    <small class="kicker">BIENVENIDO</small>
+    <h2 id="welcomeTitle">Inicio</h2>
+    <div id="credential"></div>
+    <h3 class="sub">Sesión actual</h3>
+    <div id="sessionStatus"></div>
+    <h3 class="sub">Votación abierta</h3>
+    <div id="votingNow"></div>
+  </section>
+
+  <!-- INICIATIVAS -->
+  <section class="section tabpanel" id="tab-iniciativas" hidden>
+    <small class="kicker">TRABAJO LEGISLATIVO</small>
+    <h2>Iniciativas</h2>
+    <form id="iniForm" class="panel">
+      <h3>Presentar una iniciativa</h3>
+      <div class="stack">
+        <label>Título
+          <input id="iniTitle" maxlength="200" placeholder="Ej. Más tiempo de receso" required>
+        </label>
+        <label>Descripción
+          <textarea id="iniDesc" rows="4" maxlength="2000" placeholder="Explica tu propuesta"></textarea>
+        </label>
+      </div>
+      <button class="btn" type="submit">Presentar iniciativa</button>
+    </form>
+    <div id="iniList"></div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section class="section tabpanel" id="tab-historial" hidden>
+    <small class="kicker">TRANSPARENCIA</small>
+    <h2>Historial y <em>actas</em></h2>
+    <div id="myVotesBox">
+      <h3 class="sub">Mis votos</h3>
+      <div id="myVotes"></div>
+    </div>
+    <h3 class="sub">Sesiones</h3>
+    <div id="sessionHistory"></div>
+  </section>
+
+  <!-- SESIÓN (Mesa Directiva y administrador) -->
+  <section class="section tabpanel" id="tab-sesion" hidden>
+    <small class="kicker">MESA DIRECTIVA</small>
+    <h2>Control de <em>sesión</em></h2>
+
+    <form id="sessionOpenForm" class="panel" hidden>
+      <h3>Iniciar una sesión</h3>
+      <label>Nombre de la sesión
+        <input id="sessionTitle" maxlength="200" placeholder="Ej. Sesión ordinaria 1" required>
+      </label>
+      <button class="btn" type="submit">Iniciar sesión</button>
+    </form>
+
+    <div id="sessionLive"></div>
+  </section>
+
+  <!-- ADMINISTRACIÓN (solo administrador general) -->
+  <section class="section tabpanel" id="tab-admin" hidden>
+    <small class="kicker">ADMINISTRADOR GENERAL</small>
+    <h2>Partidos y <em>diputados</em></h2>
+
+    <form id="partyForm" class="panel">
+      <h3 id="partyFormTitle">Agregar partido</h3>
+      <input type="hidden" id="partyId">
+      <div class="formgrid">
+        <label>Nombre del partido
+          <input id="partyName" placeholder="Ej. Partido Unido Nacional" required>
+        </label>
+        <label>Siglas
+          <input id="partyCode" placeholder="PUN" autocapitalize="characters" required>
+        </label>
+      </div>
+      <div class="rowbtns">
+        <button class="btn" type="submit" id="partySubmit">Agregar partido</button>
+        <button class="btn ghost" type="button" id="partyCancel" hidden>Cancelar edición</button>
+      </div>
+    </form>
+    <h3 class="sub">Partidos registrados</h3>
+    <div id="partyList"></div>
+
+    <form id="depForm" class="panel">
+      <h3 id="depFormTitle">Registrar diputado</h3>
+      <input type="hidden" id="depId">
+      <div class="formgrid">
+        <label>Nombre del diputado
+          <input id="depName" placeholder="Nombre completo" required>
+        </label>
+        <label>Número de diputado
+          <input id="depNumber" placeholder="Ej. D-001" autocapitalize="characters" required>
+        </label>
+        <label>Partido
+          <select id="depParty"></select>
+        </label>
+        <label>Cargo
+          <select id="depCargo">
+            <option value="diputado">Diputado</option>
+            <option value="presidente">Presidente de la Mesa Directiva</option>
+            <option value="secretario">Secretario de la Mesa Directiva</option>
+          </select>
+        </label>
+        <label><span id="depPinLabel">PIN del diputado (mínimo 4)</span>
+          <input id="depPin" autocomplete="off">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="depIsAdmin"> Es administrador general
+        </label>
+        <label id="depAdminPinWrap" hidden><span id="depAdminPinLabel">PIN de administrador (mínimo 6)</span>
+          <input id="depAdminPin" autocomplete="off">
+        </label>
+      </div>
+      <p class="notice">Si ya existe un presidente o secretario activo, al asignar el cargo el anterior pasa a diputado. El PIN no se puede consultar después: solo se puede cambiar.</p>
+      <div class="rowbtns">
+        <button class="btn" type="submit" id="depSubmit">Registrar diputado</button>
+        <button class="btn ghost" type="button" id="depCancel" hidden>Cancelar edición</button>
+      </div>
+    </form>
+    <h3 class="sub">Diputados registrados</h3>
+    <div id="depList"></div>
+    <p class="notice">Eliminar se implementa como desactivación para conservar actas y votos históricos.</p>
+  </section>
+
+</main>
+
+<footer>
+  <img src="logo-camara.png" alt="">
+  <span>Cámara de Diputados · I Legislatura Estudiantil</span>
+</footer>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<section id="actaPrint"></section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
